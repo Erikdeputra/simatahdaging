@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simatah Daging GKPPD Sada Arih Resort Medan II</title>
+
+    <!-- Font Google & Font Awesome -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --primary: #4b3b88;
+        --accent: #ff9800;
+        --light-bg: #f9f9fc;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        margin: 0;
+        background-color: var(--light-bg);
+        color: #333;
+        line-height: 1.6;
+        scroll-behavior: smooth;
+      }
+
+      header {
+        background: linear-gradient(to right, #f0e6ff, #fff8e6);
+        text-align: center;
+        padding: 2.5rem 1rem;
+        color: var(--primary);
+      }
+
+      header h1 {
+        font-family: "Playfair Display", serif;
+        font-size: 2.8rem;
+        margin-bottom: 0.3rem;
+      }
+
+      header p {
+        font-size: 1rem;
+        color: #555;
+      }
+
+      nav {
+        position: sticky;
+        top: 0;
+        background-color: #fff;
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+        padding: 1rem 0;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        z-index: 10;
+      }
+
+      nav a {
+        text-decoration: none;
+        color: var(--primary);
+        font-weight: 600;
+        transition: 0.3s ease;
+      }
+
+      nav a:hover {
+        color: var(--accent);
+      }
+
+      section {
+        padding: 4rem 2rem;
+        max-width: 1100px;
+        margin: auto;
+      }
+
+      section h2 {
+        text-align: center;
+        color: var(--primary);
+        font-family: "Playfair Display", serif;
+        margin-bottom: 1rem;
+        font-size: 2rem;
+      }
+
+      /* Hero Section */
+      .hero {
+        position: relative;
+        background: url("assets/img/foto1.jpg") center/cover no-repeat;
+        color: white;
+        text-align: center;
+        padding: 7rem 2rem;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+      }
+
+      .hero h1,
+      .hero p {
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero h1 {
+        font-size: 3rem;
+        margin-bottom: 0.8rem;
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+        background: rgba(0, 0, 0, 0.5);
+        display: inline-block;
+        padding: 0.6rem 1.2rem;
+        border-radius: 8px;
+      }
+
+      /* Grid & Card */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1.8rem;
+      }
+
+      .card {
+        background: #fff;
+        border-radius: 15px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+        transition: all 0.3s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+      }
+
+      .card h3 {
+        color: var(--primary);
+        margin-top: 0;
+      }
+
+      /* Gallery */
+      .gallery-section {
+        background: #faf8fc;
+        border-top: 1px solid #eee;
+      }
+
+      .gallery-section .subtitle {
+        text-align: center;
+        font-size: 1rem;
+        color: #7a7a7a;
+        margin-bottom: 40px;
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+        justify-items: center;
+      }
+
+      .gallery-item {
+        background: #fff;
+        border-radius: 16px;
+        overflow: hidden;
+        max-width: 320px;
+        text-align: center;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        transition: 0.3s ease;
+        cursor: pointer;
+      }
+
+      .gallery-item img {
+        width: 100%;
+        height: 230px;
+        object-fit: cover;
+        border-bottom: 3px solid #eee;
+        transition: transform 0.3s ease;
+      }
+
+      .gallery-item:hover img {
+        transform: scale(1.05);
+      }
+
+      .caption {
+        color: var(--primary);
+        font-weight: 500;
+        margin: 10px 0 15px 0;
+      }
+
+      /* Lightbox */
+      #lightbox {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+      }
+
+      #lightbox img {
+        max-width: 90%;
+        max-height: 80%;
+        border-radius: 10px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      /* Scroll-to-top */
+      #scrollTop {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 0.8rem 1rem;
+        border-radius: 50%;
+        font-size: 1.2rem;
+        cursor: pointer;
+        display: none;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        transition: 0.3s;
+        z-index: 999;
+      }
+
+      #scrollTop:hover {
+        background: var(--accent);
+        transform: scale(1.1);
+      }
+
+      /* Footer */
+      footer {
+        background: var(--primary);
+        color: white;
+        text-align: center;
+        padding: 2rem 1rem;
+        margin-top: 3rem;
+      }
+
+      footer p {
+        margin: 0.3rem 0;
+      }
+
+      .social-icons {
+        margin-top: 1rem;
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+      }
+
+      .social-icons a {
+        color: white;
+        font-size: 1.7rem;
+        transition: all 0.3s ease;
+      }
+
+      .social-icons a:hover {
+        transform: scale(1.2);
+      }
+      .instagram:hover {
+        color: #e1306c;
+      }
+      .facebook:hover {
+        color: #1877f2;
+      }
+      .youtube:hover {
+        color: #ff0000;
+      }
+      .whatsapp:hover {
+        color: #25d366;
+      }
+
+      @media (max-width: 600px) {
+        .hero h1 {
+          font-size: 2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Simatah Daging GKPPD Sada Arih Resort Medan II</h1>
+      <p>Mersitangiangen, Mersiurupen, Mersikekelengen</p>
+    </header>
+
+    <nav>
+      <a href="#beranda">Beranda</a>
+      <a href="#tentang">Tentang Kami</a>
+      <a href="#ibadah">Ibadah</a>
+      <a href="#renungan">Renungan</a>
+      <a href="#galeri">Galeri</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+
+    <section id="beranda" class="hero">
+      <h1>Simatah Daging GKPPD Sada Arih Resort Medan II</h1>
+      <p>Tempat bersekutu dan bertumbuh dalam kasih Tuhan</p>
+    </section>
+
+    <section id="tentang">
+      <h2>Tentang Kami</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Sejarah Gereja</h3>
+          <p>
+            Gereja Kristen Protestan Pakpak Dairi berdiri sebagai wadah
+            pelayanan kasih yang menumbuhkan iman jemaat kepada Kristus Yesus.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Visi & Misi</h3>
+          <p>
+            Visi kami adalah menghadirkan damai sejahtera Kristus bagi semua.
+            Misi kami melayani dengan kasih, mengajar dengan iman, dan memberi
+            teladan dalam pengharapan.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Pelayan Gereja</h3>
+          <p>
+            Dipimpin oleh Pendeta dan tim pelayanan yang berkomitmen membimbing
+            umat dalam pertumbuhan rohani.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="ibadah">
+      <h2>Ibadah & Kegiatan Jemaat</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Ibadah Minggu</h3>
+          <p>
+            Setiap hari Minggu pukul 09.00 WIB di gereja GKPPD Sada Arih. Semua
+            jemaat diundang untuk bersekutu dan memuji Tuhan bersama.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Ibadah Kaum Ibu & Bapak</h3>
+          <p>
+            Dilaksanakan setiap hari Rabu pukul 18.00 WIB secara bergantian di
+            rumah jemaat.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Sekolah Minggu</h3>
+          <p>
+            Anak-anak belajar firman Tuhan melalui cerita, lagu, dan permainan
+            rohani setiap Minggu pagi.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="renungan">
+      <h2>Renungan Harian</h2>
+      <div class="card">
+        <h3>"Damai Sejahtera yang Melampaui Akal"</h3>
+        <p>
+          “Damai sejahtera-Ku tinggalkan bagimu; damai sejahtera-Ku kuberikan
+          kepadamu.” — Yohanes 14:27
+        </p>
+        <p>
+          Dalam dunia yang penuh kekhawatiran, Tuhan Yesus memberikan damai
+          sejahtera yang tidak bergantung pada keadaan, melainkan pada iman
+          kepada-Nya.
+        </p>
+      </div>
+    </section>
+
+    <section id="galeri" class="gallery-section">
+      <h2>Galeri Kegiatan Gereja</h2>
+      <p class="subtitle">Beberapa momen kebersamaan jemaat GKPPD Sada Arih</p>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="assets/img/foto4.jpg" alt="Ibadah Minggu" />
+          <p class="caption">Ibadah Minggu Jemaat</p>
+        </div>
+        <div class="gallery-item">
+          <img src="assets/img/foto2.jpg" alt="Sekolah Minggu" />
+          <p class="caption">Sekolah Minggu Anak</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontak">
+      <h2>Kontak & Lokasi</h2>
+      <div class="card">
+        <p>
+          📍 Alamat: Gg. Lestari Jl. Pintu Air IV No.39, Kwala Bekala, Medan
+          Johor<br />📞 Telepon: 021-1234567<br />✉️ Email:
+          info@SimdaSadaArih.org
+        </p>
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3982.3154529380977!2d98.653481!3d3.514332!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30313123abcdef%3A0x123456789abcdef!2sGg.%20Lestari%2C%20Medan%20Johor!5e0!3m2!1sid!2sid!4v1690000000000!5m2!1sid!2sid"
+          width="100%"
+          height="300"
+          style="border: 0; border-radius: 10px; margin-top: 1rem"
+          allowfullscreen=""
+          loading="lazy"
+        >
+        </iframe>
+      </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div id="lightbox"><img src="" alt="Preview" /></div>
+
+    <!-- Scroll-to-top button -->
+    <button id="scrollTop"><i class="fas fa-angle-up"></i></button>
+
+    <footer>
+      <p>&copy; 2025 Simatah Daging GKPPD Sada Arih Resort Medan II</p>
+      <div class="social-icons">
+        <a
+          href="https://www.instagram.com/simda.sadaarih"
+          class="instagram"
+          target="_blank"
+          ><i class="fab fa-instagram"></i
+        ></a>
+        <a
+          href="https://www.facebook.com/groups/145477721138"
+          class="facebook"
+          target="_blank"
+          ><i class="fab fa-facebook"></i
+        ></a>
+        <a href="https://www.youtube.com/" class="youtube" target="_blank"
+          ><i class="fab fa-youtube"></i
+        ></a>
+        <a href="https://wa.me/6281234567890" class="whatsapp" target="_blank"
+          ><i class="fab fa-whatsapp"></i
+        ></a>
+      </div>
+    </footer>
+
+    <script>
+      // Smooth scroll handled via CSS scroll-behavior
+
+      // Lightbox
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = lightbox.querySelector("img");
+      document.querySelectorAll(".gallery-item img").forEach((img) => {
+        img.addEventListener("click", () => {
+          lightbox.style.display = "flex";
+          lightboxImg.src = img.src;
+        });
+      });
+      lightbox.addEventListener(
+        "click",
+        () => (lightbox.style.display = "none")
+      );
+
+      // Scroll-to-top
+      const scrollBtn = document.getElementById("scrollTop");
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 300) scrollBtn.style.display = "block";
+        else scrollBtn.style.display = "none";
+      });
+      scrollBtn.addEventListener("click", () =>
+        window.scrollTo({ top: 0, behavior: "smooth" })
+      );
+    </script>
+  </body>
+</html>
